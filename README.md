@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SportWearFrontend
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.2.
@@ -57,3 +58,7 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+=======
+# sportwear-shop
+فروشگاه آنلاین پوشاک ورزشی با Angular و .NET
+>>>>>>> 42605acdc588af70dc995ae7362fc462eaaaf28c
