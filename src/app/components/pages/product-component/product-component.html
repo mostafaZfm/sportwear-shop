@@ -1,0 +1,72 @@
+<div class="card h-100 border-0 shadow-sm hover-shadow">
+  <!-- تصویر محصول -->
+  <div class="position-relative overflow-hidden" style="height: 200px;">
+    <img [src]="product.images[0]"
+         [alt]="product.name"
+         class="w-100 h-100 object-fit-cover">
+
+    <!-- برچسب‌ها -->
+    <div class="position-absolute top-0 start-0 p-2">
+      @if (product.isNew) {
+        <span class="badge bg-success">جدید</span>
+      }
+      @if (product.discount && product.discount > 0) {
+        <span class="badge bg-danger ms-1">{{product.discount}}% تخفیف</span>
+      }
+    </div>
+  </div>
+
+  <!-- بدنه کارت -->
+  <div class="card-body d-flex flex-column">
+    <!-- دسته‌بندی -->
+    <div class="mb-2">
+      <span class="badge bg-light text-dark me-1">{{product.category}}</span>
+      <span class="badge bg-light text-dark">{{product.sportType}}</span>
+    </div>
+
+    <!-- عنوان -->
+    <h6 class="card-title mb-2 flex-grow-1">
+      <a [routerLink]="['/product', product.id]" class="text-decoration-none text-dark">
+        {{product.name}}
+      </a>
+    </h6>
+
+    <!-- ریتینگ -->
+    <div class="mb-2">
+      <span class="text-warning">
+        @for (star of [1,2,3,4,5]; track star) {
+          <i class="bi" [class.bi-star-fill]="star <= product.rating"
+             [class.bi-star]="star > product.rating"></i>
+        }
+      </span>
+      <small class="text-muted ms-1">({{product.reviews}})</small>
+    </div>
+
+    <!-- قیمت -->
+    <div class="mb-3">
+      <div class="d-flex align-items-center">
+        <span class="fw-bold text-primary fs-5">
+          {{discountedPrice.toLocaleString('fa-IR')}} تومان
+        </span>
+        @if (product.discount && product.discount > 0) {
+          <span class="text-muted text-decoration-line-through ms-2 small">
+            {{product.price.toLocaleString('fa-IR')}}
+          </span>
+        }
+      </div>
+    </div>
+
+    <!-- دکمه افزودن به سبد -->
+    @if (showActions) {
+      <button class="btn btn-primary w-100 mt-auto"
+              (click)="onAddToCart()"
+              [disabled]="product.stock === 0">
+        @if (product.stock > 0) {
+          <i class="bi bi-cart-plus me-1"></i>افزودن به سبد
+        } @else {
+          <i class="bi bi-exclamation-circle me-1"></i>تمام شد
+        }
+      </button>
+    }
+  </div>
+</div>

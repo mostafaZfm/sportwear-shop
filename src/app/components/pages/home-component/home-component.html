@@ -1,0 +1,133 @@
+<!-- Hero Section -->
+<section class="py-5 mb-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <h1 class="display-5 fw-bold mb-3 text-primary">فروشگاه پوشاک ورزشی</h1>
+        <p class="lead mb-4">
+          بهترین تجهیزات ورزشی با کیفیت عالی و قیمت مناسب.
+          برای تمام رشته‌های ورزشی از مبتدی تا حرفه‌ای
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a routerLink="/products" class="btn btn-primary btn-lg px-4">
+            <i class="bi bi-arrow-left me-2"></i>مشاهده محصولات
+          </a>
+          <a routerLink="/products" [queryParams]="{category: 'T-Shirt'}"
+             class="btn btn-outline-primary btn-lg px-4">
+            تی‌شرت‌ها
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="position-relative">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+               alt="ورزشکاران"
+               class="img-fluid rounded-3 shadow">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-12">
+        <h2 class="fw-bold mb-3">محصولات ویژه</h2>
+        <p class="text-muted">پرفروش‌ترین محصولات ما</p>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    @if (isLoading) {
+      <div class="row">
+        <div class="col-12 text-center py-5">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">در حال بارگذاری...</span>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Products Grid -->
+    @if (!isLoading) {
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        @for (product of featuredProducts; track product.id) {
+          <div class="col">
+            <app-product-component
+              [product]="product"
+              (addToCart)="onAddToCart($event)">
+            </app-product-component>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="py-5">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-12">
+        <h2 class="fw-bold mb-3">دسته‌بندی‌ها</h2>
+        <p class="text-muted">براساس نوع ورزش و فعالیت</p>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      @for (category of [
+        { name: 'تی‌شرت', icon: 'bi-tshirt-fill', type: 'T-Shirt', color: 'primary' },
+        { name: 'شلوارک', icon: 'bi-short-pants', type: 'Shorts', color: 'success' },
+        { name: 'کفش', icon: 'bi-shoe', type: 'Shoes', color: 'danger' },
+        { name: 'اکسسوری', icon: 'bi-watch', type: 'Accessories', color: 'warning' }
+      ]; track category.type) {
+        <div class="col-md-3 col-6">
+          <a [routerLink]="['/products']" [queryParams]="{category: category.type}"
+             class="text-decoration-none">
+            <div class="card border-0 shadow-sm text-center p-4 hover-lift">
+              <div class="mb-3">
+                <i class="bi {{category.icon}} display-5 text-{{category.color}}"></i>
+              </div>
+              <h5 class="mb-2">{{category.name}}</h5>
+            </div>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- New Products -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row mb-4">
+      <div class="col-12">
+        <h2 class="fw-bold mb-3">جدیدترین محصولات</h2>
+        <p class="text-muted">تازه‌های فروشگاه</p>
+      </div>
+    </div>
+
+    @if (!isLoading) {
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        @for (product of newProducts; track product.id) {
+          <div class="col">
+            <app-product-component
+              [product]="product"
+              (addToCart)="onAddToCart($event)">
+            </app-product-component>
+          </div>
+        }
+      </div>
+
+      <div class="row mt-5">
+        <div class="col-12 text-center">
+          <a routerLink="/products" class="btn btn-outline-primary px-5">
+            مشاهده همه محصولات
+          </a>
+        </div>
+      </div>
+    }
+  </div>
+</section>
